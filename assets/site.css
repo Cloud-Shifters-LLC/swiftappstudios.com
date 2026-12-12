@@ -1,0 +1,26 @@
+:root{--bg:#0b0d12;--card:#141821;--line:#232838;--text:#eef1f7;--muted:#9aa3b5;--accent:#4f8cff;--accent2:#22d3ee}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7fb;--card:#fff;--line:#e3e6ee;--text:#11141b;--muted:#5b6475}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:1.1rem;color:var(--text)}.brand span{color:var(--accent)}
+nav a{margin-left:20px;color:var(--muted);font-size:.95rem}
+.hero{padding:72px 0 48px;text-align:center}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 14px;color:var(--muted);font-size:.85rem}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:18px 0 14px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:640px;margin:0 auto;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:24px 0 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;color:var(--text)}
+.card:hover{text-decoration:none;border-color:var(--accent)}
+.icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.card h3{margin:0;font-size:1.1rem}.plat{color:var(--muted);font-size:.82rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.soon{margin-top:auto;font-size:.8rem;color:var(--accent)}
+.flag{grid-column:1/-1}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:0 0 64px}
+.principles div{border-top:2px solid var(--accent);padding-top:12px}.principles h4{margin:0 0 6px}.principles p{margin:0;color:var(--muted)}
+.doc{max-width:760px;padding:48px 0 72px}.doc h2{margin-top:36px}.doc p,.doc li{color:var(--muted)}.doc strong{color:var(--text)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
