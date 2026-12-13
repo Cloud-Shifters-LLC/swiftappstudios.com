@@ -9,6 +9,8 @@ APPS = json.loads((ROOT / "tools" / "apps.json").read_text())
 # App Store preview cards per app key, written by tools/import_screens.py.
 SCREENS_FILE = ROOT / "tools" / "screens.json"
 SCREENS = json.loads(SCREENS_FILE.read_text()) if SCREENS_FILE.exists() else {}
+# Which apps the home page gallery features, and how they are ranked (wave or revenue).
+FEATURED = json.loads((ROOT / "tools" / "featured.json").read_text())
 SUPPORT = "support@swiftappstudios.com"
 UPDATED = "December 12, 2026"
 # Retired app keys and the app that replaced each one.
@@ -65,6 +67,18 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .gallery-toggle svg{width:18px;height:18px;fill:currentColor}
 .gallery-toggle .i-play,.gallery.paused .gallery-toggle .i-pause{display:none}
 .gallery.paused .gallery-toggle .i-play{display:block}
+.gallery-slide.feature{aspect-ratio:16/10}
+.feature-link{display:block;height:100%;border-radius:18px;overflow:hidden;color:var(--text)}
+.feature-link:hover{text-decoration:none}
+.feature-link img{width:100%;height:100%;object-fit:cover}
+.feature-tile{height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:clamp(20px,4vw,44px);border:1px solid var(--line);border-radius:18px;background:radial-gradient(120% 90% at 85% 10%,rgba(79,140,255,.35),transparent 60%),radial-gradient(90% 80% at 10% 100%,rgba(34,211,238,.18),transparent 60%),var(--card)}
+.feature-tile .icon{width:clamp(64px,9vw,104px);height:clamp(64px,9vw,104px);border-radius:24%;margin-bottom:auto}
+.feature-tile .eyebrow{color:var(--accent);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.feature-tile h3{margin:0;font-size:clamp(1.5rem,3.4vw,2.6rem);letter-spacing:-.02em;line-height:1.1}
+.feature-tile p{margin:0;color:var(--muted);max-width:560px;font-size:clamp(.9rem,1.5vw,1.05rem)}
+.feature-tile .more{color:var(--accent);font-size:.95rem}
+.gallery-track{align-items:center}
+@media (max-width:640px){.gallery-slide.feature{width:86vw;height:auto;aspect-ratio:auto}.gallery-slide.feature .feature-link img{height:auto}.feature-tile{min-height:var(--slide-h)}.feature-tile .long{display:none}.feature-tile .icon{margin-bottom:12px}}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion: reduce){.gallery-dot,.gallery.ready .gallery-slide{transition:none}}
 """
@@ -113,6 +127,25 @@ def card(app, depth=0):
 </a>"""
 
 
+def gallery_section(prefix, label, slides, count):
+    """Shared gallery markup: the strip, status dots and the play/pause button."""
+    dots = "".join(
+        f'<li><a class="gallery-dot" href="#{prefix}-{n + 1}" role="tab" aria-controls="{prefix}-{n + 1}">'
+        f'<span class="visually-hidden">Slide {n + 1}</span></a></li>'
+        for n in range(count))
+    return f"""
+<section class="gallery" data-gallery aria-roledescription="carousel" aria-label="{label}">
+  <ul class="gallery-track">{slides}</ul>
+  <div class="gallery-controls">
+    <ul class="gallery-dots" role="tablist" aria-label="Choose a slide">{dots}</ul>
+    <button class="gallery-toggle" type="button" aria-label="Pause gallery">
+      <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="3.5" width="4" height="13" rx="1.2"/><rect x="11.5" y="3.5" width="4" height="13" rx="1.2"/></svg>
+      <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.9v12.2c0 .8.9 1.3 1.6.9l9.6-6.1c.6-.4.6-1.3 0-1.7L7.6 3C6.9 2.6 6 3.1 6 3.9z"/></svg>
+    </button>
+  </div>
+</section>"""
+
+
 def gallery(app):
     """The App Store preview cards for one app page, or nothing if it has none yet."""
     shots = SCREENS.get(app["key"], [])
@@ -125,21 +158,38 @@ def gallery(app):
         f'width="{s["width"]}" height="{s["height"]}" alt="{html.escape(s["alt"])}"'
         f'{" loading=" + chr(34) + "lazy" + chr(34) if n else ""} decoding="async"></li>'
         for n, s in enumerate(shots))
-    dots = "".join(
-        f'<li><a class="gallery-dot" href="#{app["key"]}-shot-{n + 1}" role="tab" aria-controls="{app["key"]}-shot-{n + 1}">'
-        f'<span class="visually-hidden">Screenshot {n + 1}</span></a></li>'
-        for n in range(len(shots)))
-    return f"""
-<section class="gallery" data-gallery aria-roledescription="carousel" aria-label="{name} screenshots">
-  <ul class="gallery-track">{slides}</ul>
-  <div class="gallery-controls">
-    <ul class="gallery-dots" role="tablist" aria-label="Choose a screenshot">{dots}</ul>
-    <button class="gallery-toggle" type="button" aria-label="Pause gallery">
-      <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="3.5" width="4" height="13" rx="1.2"/><rect x="11.5" y="3.5" width="4" height="13" rx="1.2"/></svg>
-      <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.9v12.2c0 .8.9 1.3 1.6.9l9.6-6.1c.6-.4.6-1.3 0-1.7L7.6 3C6.9 2.6 6 3.1 6 3.9z"/></svg>
-    </button>
-  </div>
-</section>"""
+    return gallery_section(f'{app["key"]}-shot', f"{name} screenshots", slides, len(shots))
+
+
+def featured_apps():
+    """Apps for the home page gallery, ranked as tools/featured.json says."""
+    wave = {k: i for i, k in enumerate(FEATURED["wave"])}
+    by_key = {a["key"]: a for a in APPS}
+    keys = [k for k in FEATURED["wave"] if k in by_key]
+    keys += [a["key"] for a in APPS if a["key"] not in wave]  # new apps not yet ranked go last
+    if FEATURED.get("rank_by") == "revenue":
+        revenue = FEATURED.get("revenue", {})
+        keys.sort(key=lambda k: (-(revenue.get(k) or 0), wave.get(k, len(wave))))
+    return [by_key[k] for k in keys[: FEATURED.get("limit", 7)]]
+
+
+def feature_slide(app, n, total):
+    """A home page slide: the app's landscape preview card if it has one, else a designed tile."""
+    shot = next((s for s in SCREENS.get(app["key"], []) if s["width"] > s["height"]), None)
+    label = f'{html.escape(app["name"])}: {html.escape(app["tagline"])}'
+    if shot:
+        inner = (f'<img src="assets/screens/{app["key"]}/{shot["file"]}" width="{shot["width"]}" height="{shot["height"]}" '
+                 f'alt="{html.escape(shot["alt"])}"{" loading=" + chr(34) + "lazy" + chr(34) if n else ""} decoding="async">')
+    else:
+        inner = f"""<div class="feature-tile">
+      <div class="icon">{icon(app)}</div>
+      <div class="eyebrow">{html.escape(app['platforms'])}</div>
+      <h3>{html.escape(app['name'])}</h3>
+      <p><strong>{html.escape(app['tagline'])}.</strong> <span class="long">{html.escape(app['desc'])}</span></p>
+      <span class="more">Learn more →</span>
+    </div>"""
+    return (f'<li class="gallery-slide feature" id="featured-{n + 1}" role="group" aria-roledescription="slide" '
+            f'aria-label="{n + 1} of {total}"><a class="feature-link" href="{app["key"]}/" aria-label="{label}">{inner}</a></li>')
 
 
 def write(path, content):
@@ -152,12 +202,14 @@ def main():
     write("assets/site.css", CSS.strip() + "\n")
 
     cards = "\n".join(card(a) for a in APPS)
+    feat = featured_apps()
     home = f"""
 <section class="hero">
   <div class="badge">Native Swift · No subscription required · No tracking</div>
   <h1>Essential Apple apps.<br><em>Pay once. Own them.</em></h1>
   <p class="sub">A suite of fast, private apps for Mac, iPad and iPhone, built only with Apple's own frameworks.</p>
 </section>
+{gallery_section("featured", "Featured apps", "".join(feature_slide(a, n, len(feat)) for n, a in enumerate(feat)), len(feat))}
 <section id="apps" class="grid">
 {cards}
 </section>
