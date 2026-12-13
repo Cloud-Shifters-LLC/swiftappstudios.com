@@ -29,7 +29,8 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:24px 0 64px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;color:var(--text)}
 .card:hover{text-decoration:none;border-color:var(--accent)}
-.icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));overflow:hidden}
+.icon img{width:100%;height:100%;display:block}
 .card h3{margin:0;font-size:1.1rem}.plat{color:var(--muted);font-size:.82rem}
 .card p{margin:0;color:var(--muted);font-size:.95rem}
 .soon{margin-top:auto;font-size:.8rem;color:var(--accent)}
@@ -66,10 +67,17 @@ def page(title, body, desc, depth=0):
 """
 
 
+def icon(app, depth=0):
+    path = ROOT / "assets" / "icons" / f"{app['key']}.png"
+    if path.exists():
+        return f'<img src="{"../" * depth}assets/icons/{app['key']}.png" alt="" width="256" height="256" loading="lazy">'
+    return app["symbol"]
+
+
 def card(app, depth=0):
     cls = "card flag" if app.get("flagship") else "card"
     return f"""<a class="{cls}" href="{"../" * depth}{app['key']}/">
-  <div class="icon">{app['symbol']}</div>
+  <div class="icon">{icon(app, depth)}</div>
   <div><h3>{html.escape(app['name'])}</h3><div class="plat">{app['platforms']}</div></div>
   <p>{html.escape(app['desc'])}</p>
   <div class="soon">Coming 2027 →</div>
@@ -88,7 +96,7 @@ def main():
     cards = "\n".join(card(a) for a in APPS)
     home = f"""
 <section class="hero">
-  <div class="badge">Native Swift · No subscriptions · No tracking</div>
+  <div class="badge">Native Swift · No subscription required · No tracking</div>
   <h1>Essential Apple apps.<br><em>Pay once. Own them.</em></h1>
   <p class="sub">A suite of fast, private apps for Mac, iPad and iPhone, built only with Apple's own frameworks.</p>
 </section>
@@ -96,21 +104,22 @@ def main():
 {cards}
 </section>
 <section class="principles">
-  <div><h4>Pay once</h4><p>One-time Pro unlocks. No rent for software that runs on your own device.</p></div>
+  <div><h4>Pay once</h4><p>Every app offers a one-time Pro unlock. No rent required for software that runs on your own device.</p></div>
   <div><h4>Private by design</h4><p>No accounts, no analytics, no servers of ours. Your data stays on your devices and your iCloud.</p></div>
   <div><h4>Truly native</h4><p>SwiftUI and Apple frameworks only. Small, fast and battery-friendly.</p></div>
+  <div><h4>Your data stays yours</h4><p>If Pro ever lapses, nothing you made is deleted. It is kept safe and comes back when you upgrade again.</p></div>
 </section>"""
-    write("index.html", page("Swift App Studios — Native Apple apps, no subscriptions", home,
-                             "Fast, private, zero-subscription apps for Mac, iPad and iPhone."))
+    write("index.html", page("Swift App Studios — Native Apple apps you can own", home,
+                             "Fast, private apps for Mac, iPad and iPhone. Pay once and own them."))
 
     for app in APPS:
         others = [a for a in APPS if a["key"] != app["key"] and a["category"] == app["category"]][:3]
         body = f"""
 <section class="hero">
-  <div class="icon" style="margin:0 auto;width:84px;height:84px;font-size:2.4rem;border-radius:20px">{app['symbol']}</div>
+  <div class="icon" style="margin:0 auto;width:84px;height:84px;font-size:2.4rem;border-radius:20px">{icon(app, 1)}</div>
   <h1>{html.escape(app['name'])}</h1>
   <p class="sub"><strong>{html.escape(app['tagline'])}</strong><br>{html.escape(app['desc'])}</p>
-  <p class="plat">{app['platforms']} · Free to try, one-time Pro unlock · Coming 2027</p>
+  <p class="plat">{app['platforms']} · Free to try, with a Pro upgrade · Coming 2027</p>
 </section>
 <section class="doc" style="margin:0 auto;padding-top:0">
   <h2>Support</h2>
