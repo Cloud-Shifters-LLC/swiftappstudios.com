@@ -8,6 +8,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 APPS = json.loads((ROOT / "tools" / "apps.json").read_text())
 SUPPORT = "support@swiftappstudios.com"
 UPDATED = "December 12, 2026"
+# Retired app keys and the app that replaced each one.
+RETIRED = {"ai": "core", "local": "core"}
 
 CSS = """
 :root{--bg:#0b0d12;--card:#141821;--line:#232838;--text:#eef1f7;--muted:#9aa3b5;--accent:#4f8cff;--accent2:#22d3ee}
@@ -153,6 +155,22 @@ def main():
   <p>We will post any changes here and update the date above. Questions: <a href="mailto:{SUPPORT}">{SUPPORT}</a>. CloudShifters, publisher of Swift App Studios.</p>
 </section>"""
     write("privacy/index.html", page("Privacy Policy — Swift App Studios", privacy, "Swift App Studios collects no personal data.", depth=1))
+
+    # Retired apps: keep their URLs working by redirecting to the app that replaced them.
+    for old, new in RETIRED.items():
+        target = next(a for a in APPS if a["key"] == new)
+        redirect = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved to {html.escape(target['name'])}</title>
+<meta http-equiv="refresh" content="0; url=../{new}/">
+<link rel="canonical" href="https://swiftappstudios.com/{new}/">
+</head>
+<body><p>This app is now part of <a href="../{new}/">{html.escape(target['name'])}</a>.</p></body>
+</html>
+"""
+        write(f"{old}/index.html", redirect)
 
     write("CNAME", "swiftappstudios.com\n")
     write(".nojekyll", "")

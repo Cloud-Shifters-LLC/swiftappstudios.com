@@ -5,7 +5,7 @@
   "platforms": "Mac · iPad · iPhone",
   "category": "AI",
   "tagline": "Personal AI & context command center",
-  "desc": "Chat with Claude, ChatGPT, Gemini or local models side by side, with on-device dictation, clipboard memory and private iCloud sync. Bring your own keys, or use Apple's on-device model.",
+  "desc": "Chat with Claude, ChatGPT, Gemini or Apple's on-device model, compare their answers side by side, or go fully offline with local models and your own documents. On-device dictation, clipboard memory and private iCloud sync. Bring your own keys.",
   "symbol": "◆",
   "flagship": true
  },
@@ -73,15 +73,6 @@
   "symbol": "◎"
  },
  {
-  "key": "ai",
-  "name": "SwiftAI",
-  "platforms": "Mac · iPad · iPhone",
-  "category": "AI",
-  "tagline": "Every AI model, side by side",
-  "desc": "Send one prompt to several models at once and compare the answers. Your keys stay in your Keychain.",
-  "symbol": "✦"
- },
- {
   "key": "token",
   "name": "SwiftToken",
   "platforms": "Mac",
@@ -89,15 +80,6 @@
   "tagline": "AI spend & token monitor",
   "desc": "A menu bar ticker for your AI API spend, with budget alerts, charts and local Ollama status.",
   "symbol": "◔"
- },
- {
-  "key": "local",
-  "name": "SwiftLocal",
-  "platforms": "Mac · iPad",
-  "category": "AI",
-  "tagline": "Private offline AI chat",
-  "desc": "Chat with on-device models and your own documents, fully offline.",
-  "symbol": "▤"
  },
  {
   "key": "prompt",
