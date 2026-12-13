@@ -12,7 +12,7 @@
  {
   "key": "vnc",
   "name": "SwiftVNC",
-  "platforms": "iPad",
+  "platforms": "iPad · iPhone",
   "category": "Remote",
   "tagline": "Native Mac screen sharing for iPad",
   "desc": "Connects to the Screen Sharing built into macOS. Multi-monitor switching, trackpad cursor mode, clipboard sync, Wake-on-LAN and SSH tunnelling. No helper app on your Mac.",
@@ -21,10 +21,10 @@
  {
   "key": "clip",
   "name": "SwiftClip",
-  "platforms": "Mac · iPad",
+  "platforms": "Mac · iPad · iPhone",
   "category": "Mac",
   "tagline": "Clipboard history & snippets",
-  "desc": "Fast, searchable clipboard history with pinboards, colour swatches and private iCloud sync between your Mac and iPad.",
+  "desc": "Fast, searchable clipboard history with pinboards, colour swatches and private iCloud sync across your Mac, iPad and iPhone.",
   "symbol": "⧉"
  },
  {
@@ -69,7 +69,7 @@
   "platforms": "Mac · iPad · iPhone",
   "category": "AI",
   "tagline": "Search your photos in plain English",
-  "desc": "On-device indexing of photos and screenshots: search by what's in them or the text they contain, and redact sensitive details.",
+  "desc": "On-device indexing of photos and screenshots: search by what's in them or the text they contain, and black out sensitive details before you share.",
   "symbol": "◎"
  },
  {
