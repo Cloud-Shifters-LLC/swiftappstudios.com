@@ -1,0 +1,80 @@
+{
+ "clip": [
+  {
+   "file": "mac-1-history.webp",
+   "width": 1600,
+   "height": 1000,
+   "device": "mac",
+   "alt": "Your Clipboard, Supercharged. Instant history for text, links, images, and color codes."
+  },
+  {
+   "file": "mac-2-menubar.webp",
+   "width": 1600,
+   "height": 1000,
+   "device": "mac",
+   "alt": "One-Time Unlock. Zero Subscriptions. Instant Mac menu bar access (⌘⇧V) and lifetime Pro across Mac & iPad."
+  },
+  {
+   "file": "ipad-1-history.webp",
+   "width": 1200,
+   "height": 1600,
+   "device": "ipad",
+   "alt": "Your Clipboard, Supercharged. Instant history for text, links, images, and color codes."
+  },
+  {
+   "file": "ipad-2-pinboards.webp",
+   "width": 1200,
+   "height": 1600,
+   "device": "ipad",
+   "alt": "Organize With Pinboards. Save reusable snippets, templates, and color palettes."
+  }
+ ],
+ "keep": [
+  {
+   "file": "mac-1-awake.webp",
+   "width": 1600,
+   "height": 1000,
+   "device": "mac",
+   "alt": "Keep Your Mac Awake. Automatically. Prevent sleep during builds, downloads & presentations with smart battery rules."
+  },
+  {
+   "file": "mac-2-triggers.webp",
+   "width": 1600,
+   "height": 1000,
+   "device": "mac",
+   "alt": "Smart Triggers & Battery Safety. Auto-activate for Xcode, OBS & downloads, with automatic low-battery sleep protection."
+  }
+ ],
+ "grab": [
+  {
+   "file": "mac-1-grab.webp",
+   "width": 1600,
+   "height": 1000,
+   "device": "mac",
+   "alt": "Copy Text From Anything. Paused videos, PDFs, slides and dialogs: drag a box and it's on your clipboard."
+  },
+  {
+   "file": "mac-2-menubar.webp",
+   "width": 1600,
+   "height": 1000,
+   "device": "mac",
+   "alt": "Scan QR Codes. On-Device. QR codes, tables and your last 10 grabs, read by Apple Vision on your Mac."
+  }
+ ],
+ "lens": [
+  {
+   "file": "mac-1-search.webp",
+   "width": 1600,
+   "height": 1000,
+   "device": "mac",
+   "alt": "Find Any Screenshot. Instantly. Type what's in it, or just \"receipts last week\". Apple Vision reads it all on your device."
+  },
+  {
+   "file": "mac-2-redact.webp",
+   "width": 1600,
+   "height": 1000,
+   "device": "mac",
+   "alt": "Redact Before You Share. E-mails, phone and card numbers are found for you. Black them out in one tap."
+  }
+ ]
+}
