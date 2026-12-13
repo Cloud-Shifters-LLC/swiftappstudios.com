@@ -6,6 +6,9 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 APPS = json.loads((ROOT / "tools" / "apps.json").read_text())
+# App Store preview cards per app key, written by tools/import_screens.py.
+SCREENS_FILE = ROOT / "tools" / "screens.json"
+SCREENS = json.loads(SCREENS_FILE.read_text()) if SCREENS_FILE.exists() else {}
 SUPPORT = "support@swiftappstudios.com"
 UPDATED = "December 12, 2026"
 # Retired app keys and the app that replaced each one.
@@ -14,7 +17,7 @@ RETIRED = {"ai": "core", "local": "core"}
 CSS = """
 :root{--bg:#0b0d12;--card:#141821;--line:#232838;--text:#eef1f7;--muted:#9aa3b5;--accent:#4f8cff;--accent2:#22d3ee}
 @media (prefers-color-scheme: light){:root{--bg:#f6f7fb;--card:#fff;--line:#e3e6ee;--text:#11141b;--muted:#5b6475}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
@@ -39,11 +42,37 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
 .principles div{border-top:2px solid var(--accent);padding-top:12px}.principles h4{margin:0 0 6px}.principles p{margin:0;color:var(--muted)}
 .doc{max-width:760px;padding:48px 0 72px}.doc h2{margin-top:36px}.doc p,.doc li{color:var(--muted)}.doc strong{color:var(--text)}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center}
+.gallery{--slide-h:clamp(240px,46vw,520px);--dot:8px;--dot-bg:rgba(255,255,255,.36);--dot-hover:rgba(255,255,255,.5);--dot-on:rgba(255,255,255,.85);--chrome:rgba(255,255,255,.1);width:100vw;margin:8px calc(50% - 50vw) 40px;--progress:0}
+@media (prefers-color-scheme: light){.gallery{--dot-bg:rgba(0,0,0,.36);--dot-hover:rgba(0,0,0,.5);--dot-on:rgba(0,0,0,.8);--chrome:rgba(0,0,0,.06)}}
+.gallery-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(24px,calc(50% - 180px));scrollbar-width:none;list-style:none;margin:0}
+.gallery-track::-webkit-scrollbar{display:none}
+.gallery-slide{flex:0 0 auto;scroll-snap-align:center;height:var(--slide-h)}
+.gallery-slide img{display:block;height:100%;width:auto;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.gallery.ready .gallery-slide{opacity:.45;transform:scale(.97);transition:opacity .5s,transform .5s}
+.gallery.ready .gallery-slide.current{opacity:1;transform:none}
+.gallery-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:18px}
+.gallery.single .gallery-controls{display:none}
+.gallery:not(.ready) .gallery-toggle{display:none}
+.gallery-dots{display:flex;align-items:center;gap:10px;margin:0;padding:12px 16px;border-radius:99px;background:var(--chrome);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);list-style:none}
+.gallery-dot{display:block;position:relative;width:var(--dot);height:var(--dot);border-radius:99px;background:var(--dot-bg);overflow:hidden;transition:width .35s ease,background .2s}
+.gallery-dot:hover{background:var(--dot-hover)}
+.gallery-dot:focus-visible,.gallery-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.gallery-dot.current{width:36px;background:var(--dot-bg)}
+.gallery-dot.current::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--dot-on);transform-origin:left;transform:scaleX(var(--progress))}
+.gallery.paused .gallery-dot.current::after,.gallery:not(.ready) .gallery-dot.current::after{transform:none}
+.gallery-toggle{width:44px;height:44px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;cursor:pointer;color:var(--text);background:var(--chrome);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.gallery-toggle:hover{filter:brightness(1.25)}
+.gallery-toggle svg{width:18px;height:18px;fill:currentColor}
+.gallery-toggle .i-play,.gallery.paused .gallery-toggle .i-pause{display:none}
+.gallery.paused .gallery-toggle .i-play{display:block}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion: reduce){.gallery-dot,.gallery.ready .gallery-slide{transition:none}}
 """
 
 
 def page(title, body, desc, depth=0):
     up = "../" * depth
+    SCRIPT = f'<script src="{up}assets/gallery.js" defer></script>\n'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,7 +91,7 @@ def page(title, body, desc, depth=0):
 {body}
 <footer>© 2026 CloudShifters · Swift App Studios · <a href="mailto:{SUPPORT}">{SUPPORT}</a> · <a href="{up}privacy/">Privacy Policy</a></footer>
 </div>
-</body>
+{SCRIPT if 'data-gallery' in body else ''}</body>
 </html>
 """
 
@@ -82,6 +111,35 @@ def card(app, depth=0):
   <p>{html.escape(app['desc'])}</p>
   <div class="soon">Coming 2027 →</div>
 </a>"""
+
+
+def gallery(app):
+    """The App Store preview cards for one app page, or nothing if it has none yet."""
+    shots = SCREENS.get(app["key"], [])
+    if not shots:
+        return ""
+    name = html.escape(app["name"])
+    slides = "".join(
+        f'<li class="gallery-slide" id="{app["key"]}-shot-{n + 1}" role="group" aria-roledescription="slide" '
+        f'aria-label="{n + 1} of {len(shots)}"><img src="../assets/screens/{app["key"]}/{s["file"]}" '
+        f'width="{s["width"]}" height="{s["height"]}" alt="{html.escape(s["alt"])}"'
+        f'{" loading=" + chr(34) + "lazy" + chr(34) if n else ""} decoding="async"></li>'
+        for n, s in enumerate(shots))
+    dots = "".join(
+        f'<li><a class="gallery-dot" href="#{app["key"]}-shot-{n + 1}" role="tab" aria-controls="{app["key"]}-shot-{n + 1}">'
+        f'<span class="visually-hidden">Screenshot {n + 1}</span></a></li>'
+        for n in range(len(shots)))
+    return f"""
+<section class="gallery" data-gallery aria-roledescription="carousel" aria-label="{name} screenshots">
+  <ul class="gallery-track">{slides}</ul>
+  <div class="gallery-controls">
+    <ul class="gallery-dots" role="tablist" aria-label="Choose a screenshot">{dots}</ul>
+    <button class="gallery-toggle" type="button" aria-label="Pause gallery">
+      <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="3.5" width="4" height="13" rx="1.2"/><rect x="11.5" y="3.5" width="4" height="13" rx="1.2"/></svg>
+      <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.9v12.2c0 .8.9 1.3 1.6.9l9.6-6.1c.6-.4.6-1.3 0-1.7L7.6 3C6.9 2.6 6 3.1 6 3.9z"/></svg>
+    </button>
+  </div>
+</section>"""
 
 
 def write(path, content):
@@ -120,7 +178,7 @@ def main():
   <h1>{html.escape(app['name'])}</h1>
   <p class="sub"><strong>{html.escape(app['tagline'])}</strong><br>{html.escape(app['desc'])}</p>
   <p class="plat">{app['platforms']} · Free to try, with a Pro upgrade · Coming 2027</p>
-</section>
+</section>{gallery(app)}
 <section class="doc" style="margin:0 auto;padding-top:0">
   <h2>Support</h2>
   <p>Questions or feedback? Email <a href="mailto:{SUPPORT}?subject={html.escape(app['name'])}">{SUPPORT}</a>. We reply within two business days.</p>
