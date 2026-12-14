@@ -229,7 +229,7 @@ def main():
   <div class="icon" style="margin:0 auto;width:84px;height:84px;font-size:2.4rem;border-radius:20px">{icon(app, 1)}</div>
   <h1>{html.escape(app['name'])}</h1>
   <p class="sub"><strong>{html.escape(app['tagline'])}</strong><br>{html.escape(app['desc'])}</p>
-  <p class="plat">{app['platforms']} · Free to try, with a Pro upgrade · Coming 2027</p>
+  <p class="plat">{app['platforms']} · {'Free, no in-app purchases' if app.get('free') else 'Free to try, with a Pro upgrade'} · Coming 2027</p>
 </section>{gallery(app)}
 <section class="doc" style="margin:0 auto;padding-top:0">
   <h2>Support</h2>

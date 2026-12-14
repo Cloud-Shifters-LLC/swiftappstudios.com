@@ -43,7 +43,8 @@
   "category": "Mac",
   "tagline": "Smart keep-awake for your Mac",
   "desc": "One click keeps your Mac awake. Rules stay awake while chosen apps run, on power, or during downloads.",
-  "symbol": "◒"
+  "symbol": "◒",
+  "free": true
  },
  {
   "key": "grab",
@@ -75,11 +76,12 @@
  {
   "key": "token",
   "name": "SwiftToken",
-  "platforms": "Mac",
+  "platforms": "Mac · iPad · iPhone",
   "category": "AI",
   "tagline": "AI spend & token monitor",
-  "desc": "A menu bar ticker for your AI API spend, with budget alerts, charts and local Ollama status.",
-  "symbol": "◔"
+  "desc": "Your AI API spend at a glance: a Mac menu bar ticker, iPhone and iPad dashboard and widgets, budget alerts, charts and iCloud sync. Local Ollama status on the Mac.",
+  "symbol": "◔",
+  "free": true
  },
  {
   "key": "prompt",
