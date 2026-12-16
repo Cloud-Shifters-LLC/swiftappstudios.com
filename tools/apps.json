@@ -5,7 +5,7 @@
   "platforms": "Mac · iPad · iPhone",
   "category": "AI",
   "tagline": "Personal AI & context command center",
-  "desc": "Chat with Claude, ChatGPT, Gemini or Apple's on-device model, compare their answers side by side, or go fully offline with local models. On-device dictation, clipboard memory and private iCloud sync. Bring your own keys.",
+  "desc": "Chat with Claude, ChatGPT, Gemini or Apple's on-device model, compare their answers side by side, or go fully offline with local models. A prompt library with fill-in variables, on-device dictation, clipboard memory and private iCloud sync. Bring your own keys.",
   "symbol": "◆",
   "flagship": true
  },
@@ -82,15 +82,6 @@
   "desc": "Your AI API spend at a glance: a Mac menu bar ticker, iPhone and iPad dashboard and widgets, budget alerts, charts and iCloud sync. Local Ollama status on the Mac.",
   "symbol": "◔",
   "free": true
- },
- {
-  "key": "prompt",
-  "name": "SwiftPrompt",
-  "platforms": "Mac · iPad · iPhone",
-  "category": "AI",
-  "tagline": "Prompt library & context vault",
-  "desc": "Save, template and insert your best prompts anywhere, synced privately through iCloud.",
-  "symbol": "❡"
  },
  {
   "key": "voice",

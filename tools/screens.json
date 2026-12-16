@@ -93,29 +93,6 @@
    "alt": "Budget Alerts Before the Bill. Get warned at your limit, and see which local models are loaded."
   }
  ],
- "prompt": [
-  {
-   "file": "ipad-1-library.webp",
-   "width": 1200,
-   "height": 1600,
-   "device": "ipad",
-   "alt": "Your Best Prompts. One Shortcut Away. Search, copy and paste into any AI app."
-  },
-  {
-   "file": "ipad-2-variables.webp",
-   "width": 1200,
-   "height": 1600,
-   "device": "ipad",
-   "alt": "Variables That Fill Themselves. {{clipboard}}, {{date}} and your own fill-in fields."
-  },
-  {
-   "file": "ipad-3-search.webp",
-   "width": 1200,
-   "height": 1600,
-   "device": "ipad",
-   "alt": "Folders, Tags, Instant Search. Find the right prompt in a keystroke."
-  }
- ],
  "voice": [
   {
    "file": "ipad-1-clean.webp",
