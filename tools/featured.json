@@ -3,7 +3,7 @@
  "rank_by": "wave",
  "limit": 7,
  "_wave": "Build order from the SwiftApps CLAUDE.md: VNC and Clip, Keep, Grab, the SwiftCore MVP, then waves 1-4 and SwiftMark.",
- "wave": ["vnc", "clip", "keep", "grab", "core", "console", "translate", "lens", "token", "prompt", "voice", "meet", "clean", "diff", "cast", "mixer", "snap", "shelf", "mark"],
+ "wave": ["vnc", "clip", "keep", "grab", "core", "console", "translate", "lens", "token", "voice", "meet", "clean", "diff", "cast", "mixer", "snap", "shelf", "mark"],
  "_revenue": "To rank by App Store revenue, set rank_by to \"revenue\" and fill in proceeds per app key (any currency, same period for all). Highest first; apps without a figure, and ties, follow wave order.",
  "revenue": {}
 }

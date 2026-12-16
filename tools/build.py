@@ -14,7 +14,7 @@ FEATURED = json.loads((ROOT / "tools" / "featured.json").read_text())
 SUPPORT = "support@swiftappstudios.com"
 UPDATED = "December 12, 2026"
 # Retired app keys and the app that replaced each one.
-RETIRED = {"ai": "core", "local": "core"}
+RETIRED = {"ai": "core", "local": "core", "prompt": "core"}
 
 CSS = """
 :root{--bg:#0b0d12;--card:#141821;--line:#232838;--text:#eef1f7;--muted:#9aa3b5;--accent:#4f8cff;--accent2:#22d3ee}
