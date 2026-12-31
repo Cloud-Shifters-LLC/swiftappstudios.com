@@ -205,8 +205,8 @@ def main():
     feat = featured_apps()
     home = f"""
 <section class="hero">
-  <div class="badge">Native Swift · No subscription required · No tracking</div>
-  <h1>Essential Apple apps.<br><em>Pay once. Own them.</em></h1>
+  <div class="badge">Native Swift · No tracking</div>
+  <h1>Essential Apple apps.<br><em>Fast, private and native.</em></h1>
   <p class="sub">A suite of fast, private apps for Mac, iPad and iPhone, built only with Apple's own frameworks.</p>
 </section>
 {gallery_section("featured", "Featured apps", "".join(feature_slide(a, n, len(feat)) for n, a in enumerate(feat)), len(feat))}
@@ -214,13 +214,12 @@ def main():
 {cards}
 </section>
 <section class="principles">
-  <div><h4>Pay once</h4><p>Every app offers a one-time Pro unlock. No rent required for software that runs on your own device.</p></div>
   <div><h4>Private by design</h4><p>No accounts, no analytics, no servers of ours. Your data stays on your devices and your iCloud.</p></div>
   <div><h4>Truly native</h4><p>SwiftUI and Apple frameworks only. Small, fast and battery-friendly.</p></div>
   <div><h4>Your data stays yours</h4><p>If Pro ever lapses, nothing you made is deleted. It is kept safe and comes back when you upgrade again.</p></div>
 </section>"""
-    write("index.html", page("Swift App Studios — Native Apple apps you can own", home,
-                             "Fast, private apps for Mac, iPad and iPhone. Pay once and own them."))
+    write("index.html", page("Swift App Studios — Native Apple apps", home,
+                             "Fast, private apps for Mac, iPad and iPhone."))
 
     for app in APPS:
         others = [a for a in APPS if a["key"] != app["key"] and a["category"] == app["category"]][:3]
