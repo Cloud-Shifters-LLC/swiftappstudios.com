@@ -103,7 +103,7 @@ def page(title, body, desc, depth=0):
   <nav><a href="{up}#apps">Apps</a><a href="{up}support/">Support</a><a href="{up}privacy/">Privacy</a></nav>
 </header>
 {body}
-<footer>© 2026 CloudShifters · Swift App Studios · <a href="mailto:{SUPPORT}">{SUPPORT}</a> · <a href="{up}privacy/">Privacy Policy</a></footer>
+<footer>© 2026 CloudShifters LLC · Swift App Studios · <a href="mailto:{SUPPORT}">{SUPPORT}</a> · <a href="{up}privacy/">Privacy Policy</a></footer>
 </div>
 {SCRIPT if 'data-gallery' in body else ''}</body>
 </html>
@@ -255,7 +255,7 @@ def main():
 <section class="doc">
   <h1>Privacy Policy</h1>
   <p>Last updated: {UPDATED}</p>
-  <p>This policy covers every app published by CloudShifters under the Swift App Studios name (the "apps") and this website.</p>
+  <p>This policy covers every app published by CloudShifters LLC under the Swift App Studios name (the "apps") and this website.</p>
   <h2>1. We collect no personal data</h2>
   <p>The apps do not collect, store, transmit, sell or share personal data, usage analytics, crash telemetry, or your content (clipboard items, screen captures, audio, transcripts, documents, photos or notes) with us or with any third party, except as you direct in section 4. The apps contain no advertising or tracking SDKs. We run no servers that receive your data.</p>
   <h2>2. Processing happens on your device</h2>
@@ -273,7 +273,7 @@ def main():
   <h2>7. This website</h2>
   <p>This site uses no cookies, analytics or third-party scripts. GitHub Pages, our host, may keep standard server logs, which include IP addresses, for security.</p>
   <h2>8. Changes and contact</h2>
-  <p>We will post any changes here and update the date above. Questions: <a href="mailto:{SUPPORT}">{SUPPORT}</a>. CloudShifters, publisher of Swift App Studios.</p>
+  <p>We will post any changes here and update the date above. Questions: <a href="mailto:{SUPPORT}">{SUPPORT}</a>. CloudShifters LLC, publisher of Swift App Studios.</p>
 </section>"""
     write("privacy/index.html", page("Privacy Policy — Swift App Studios", privacy, "Swift App Studios collects no personal data.", depth=1))
 
